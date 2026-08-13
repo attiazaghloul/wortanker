@@ -39,4 +39,9 @@ node scripts/build-data.js
 
 ## النشر
 
-الدفع على `main` بينشر التطبيق على GitHub Pages تلقائيًا.
+من إعدادات الريبو:
+
+1. افتح [Settings → Pages](https://github.com/attiazaghloul/wortanker/settings/pages)
+2. Source: **Deploy from a branch**
+3. Branch: `main` / folder: `/ (root)`
+4. احفظ. الرابط هيظهر هنا: https://attiazaghloul.github.io/wortanker/

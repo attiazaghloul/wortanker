@@ -1,0 +1,10 @@
+const fs = require("fs");
+const os = require("os");
+const p = process.argv[2] || `${os.tmpdir()}/wa-selftest.html`;
+const t = fs.readFileSync(p, "utf8");
+console.log("len", t.length);
+console.log("attr", (t.match(/data-selftest="[^"]+"/) || [""])[0]);
+const i = t.indexOf("selftest-report");
+console.log("report idx", i);
+if (i >= 0) console.log(t.slice(i, i + 3500));
+else console.log(t.slice(-1500));

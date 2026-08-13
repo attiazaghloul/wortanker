@@ -1,4 +1,4 @@
-const CACHE = "wortanker-v1";
+const CACHE = "wortanker-v2";
 const SHELL = [
   "./",
   "./index.html",
@@ -8,6 +8,7 @@ const SHELL = [
   "./js/store.js",
   "./js/speech.js",
   "./js/data.js",
+  "./js/learn.js",
   "./manifest.json",
   "./assets/icons/icon.jpg",
 ];
@@ -29,18 +30,30 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET") return;
+  const url = new URL(request.url);
+  const isShell = /\.(?:html|js|css)$/.test(url.pathname) || url.pathname.endsWith("/");
   event.respondWith(
-    caches.match(request).then((cached) => {
-      const fetched = fetch(request)
-        .then((response) => {
-          if (response.ok && new URL(request.url).origin === location.origin) {
-            const copy = response.clone();
-            caches.open(CACHE).then((cache) => cache.put(request, copy));
+    (async () => {
+      if (isShell) {
+        try {
+          const fresh = await fetch(request);
+          if (fresh.ok && url.origin === location.origin) {
+            const cache = await caches.open(CACHE);
+            cache.put(request, fresh.clone());
           }
-          return response;
-        })
-        .catch(() => cached);
-      return cached || fetched;
-    })
+          return fresh;
+        } catch {
+          return caches.match(request);
+        }
+      }
+      const cached = await caches.match(request);
+      if (cached) return cached;
+      const response = await fetch(request);
+      if (response.ok && url.origin === location.origin) {
+        const cache = await caches.open(CACHE);
+        cache.put(request, response.clone());
+      }
+      return response;
+    })()
   );
 });

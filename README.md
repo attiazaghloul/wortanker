@@ -29,6 +29,16 @@ python -m http.server 8765 --directory .
 
 ثم افتح `http://localhost:8765`
 
+## الاختبار
+
+```powershell
+node tests/learn.test.js
+```
+
+ولفحص كل الشاشات في Chrome:
+
+`http://localhost:8765/?selftest=1`
+
 ## إعادة بناء البيانات من المشروع الأصلي
 
 لو حدّثت `deutsch-a2-learning`، حط نسخة منه بجانب المجلد وشغّل:

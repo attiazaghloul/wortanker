@@ -4,6 +4,8 @@
 
 **المحتوى مأخوذ من مشروع** [deutsch-a2-learning](https://github.com/attiazaghloul/deutsch-a2-learning): نفس الكلمات، الشرح الألماني، الترجمة العربية، الجمل، والصور.
 
+**رابط التشغيل بعد تفعيل Pages:** https://attiazaghloul.github.io/wortanker/
+
 ## ليه الطريقة دي أحسن للحفظ؟
 
 - **استرجاع نشط (Active recall):** تكتب الكلمة أو تختار المعنى، مش بتقرأها وبس.
